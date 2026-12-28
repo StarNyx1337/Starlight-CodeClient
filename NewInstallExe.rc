@@ -1,0 +1,39 @@
+#pragma code_page(65001)
+#include <windows.h>
+#include "resource_installer.h"
+
+LANGUAGE LANG_CHINESE, SUBLANG_CHINESE_SIMPLIFIED
+
+IDR_MAIN_EXE      RCDATA "..\\main.exe"
+IDR_SPLASH_EXE    RCDATA "..\\splash.exe"
+IDR_UNINSTALL_EXE RCDATA "..\\Unstall.exe"
+
+1 24 "installer.manifest"
+
+1 VERSIONINFO
+FILEVERSION 1,1,0,0
+PRODUCTVERSION 1,1,0,0
+FILEFLAGSMASK 0x3fL
+FILEFLAGS 0x0L
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404b0"
+        BEGIN
+            VALUE "CompanyName", "Starlight"
+            VALUE "FileDescription", "Starlight CodeClient 安装程序"
+            VALUE "FileVersion", "1.1.0.0"
+            VALUE "InternalName", "NewInstallExe"
+            VALUE "OriginalFilename", "NewInstallExe.exe"
+            VALUE "ProductName", "Starlight CodeClient"
+            VALUE "ProductVersion", "1.1.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0804, 1200
+    END
+END
