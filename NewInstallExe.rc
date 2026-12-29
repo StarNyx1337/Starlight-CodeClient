@@ -4,6 +4,8 @@
 
 LANGUAGE LANG_CHINESE, SUBLANG_CHINESE_SIMPLIFIED
 
+IDI_APP_ICON      ICON "app.ico"
+
 IDR_MAIN_EXE      RCDATA "..\\main.exe"
 IDR_SPLASH_EXE    RCDATA "..\\splash.exe"
 IDR_UNINSTALL_EXE RCDATA "..\\Unstall.exe"

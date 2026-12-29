@@ -1,7 +1,10 @@
 #pragma code_page(65001)
 #include <windows.h>
+#include "resource_installer.h"
 
 LANGUAGE LANG_CHINESE, SUBLANG_CHINESE_SIMPLIFIED
+
+IDI_APP_ICON ICON "app.ico"
 
 1 24 "installer.manifest"
 

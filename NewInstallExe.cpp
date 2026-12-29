@@ -138,7 +138,7 @@ bool WriteResourceToFile(int id, const std::wstring& path) {
 
 bool CreateLink(const std::wstring& linkPath, const std::wstring& target,
                 const std::wstring& args, const std::wstring& workDir,
-                const wchar_t* desc, int iconIndex) {
+                const std::wstring& iconPath, const wchar_t* desc, int iconIndex) {
     IShellLinkW* link = nullptr;
     HRESULT hr = CoCreateInstance(CLSID_ShellLink, nullptr, CLSCTX_INPROC_SERVER,
                                   IID_IShellLinkW, reinterpret_cast<void**>(&link));
@@ -148,7 +148,7 @@ bool CreateLink(const std::wstring& linkPath, const std::wstring& target,
     link->SetArguments(args.c_str());
     link->SetWorkingDirectory(workDir.c_str());
     link->SetDescription(desc);
-    link->SetIconLocation(target.c_str(), iconIndex);
+    link->SetIconLocation(iconPath.c_str(), iconIndex);
 
     IPersistFile* file = nullptr;
     bool ok = false;
@@ -172,7 +172,7 @@ bool CreateShortcuts(const std::wstring& dir) {
     if (!GetFolder(CSIDL_PROGRAMS, programs)) return false;
 
     if (!CreateLink(desktop + L"\\Starlight CodeClient.lnk", appExe, L"", dir,
-                    L"Starlight CodeClient", 0)) {
+                    unExe, L"Starlight CodeClient", 0)) {
         return false;
     }
 
@@ -180,11 +180,11 @@ bool CreateShortcuts(const std::wstring& dir) {
     if (!EnsureDirectory(startMenuDir)) return false;
 
     if (!CreateLink(startMenuDir + L"\\Starlight CodeClient.lnk", appExe, L"", dir,
-                    L"Starlight CodeClient", 0)) {
+                    unExe, L"Starlight CodeClient", 0)) {
         return false;
     }
     if (!CreateLink(startMenuDir + L"\\卸载 Starlight CodeClient.lnk", unExe, L"", dir,
-                    L"卸载 Starlight CodeClient", 0)) {
+                    unExe, L"卸载 Starlight CodeClient", 0)) {
         return false;
     }
     return true;
@@ -224,7 +224,7 @@ bool WriteUninstallRegistry(const std::wstring& dir, DWORD sizeKB) {
     ok = ok && SetRegString(key, L"DisplayVersion", kAppVersion);
     ok = ok && SetRegString(key, L"Publisher", L"Starlight");
     ok = ok && SetRegString(key, L"InstallLocation", dir);
-    ok = ok && SetRegString(key, L"DisplayIcon", dir + L"\\splash.exe");
+    ok = ok && SetRegString(key, L"DisplayIcon", dir + L"\\Unstall.exe");
     ok = ok && SetRegString(key, L"UninstallString", L"\"" + uninstaller + L"\"");
     ok = ok && SetRegString(key, L"QuietUninstallString",
                             L"\"" + uninstaller + L"\" /S");
@@ -606,7 +606,13 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR, int) {
     wc.lpfnWndProc = WndProc;
     wc.hInstance = hInstance;
     wc.hCursor = LoadCursorW(nullptr, IDC_ARROW);
-    wc.hIcon = LoadIconW(nullptr, IDI_APPLICATION);
+    wc.hIcon = static_cast<HICON>(LoadImageW(
+        hInstance, MAKEINTRESOURCEW(IDI_APP_ICON), IMAGE_ICON,
+        GetSystemMetrics(SM_CXICON), GetSystemMetrics(SM_CYICON), 0));
+    if (!wc.hIcon) wc.hIcon = LoadIconW(nullptr, IDI_APPLICATION);
+    wc.hIconSm = static_cast<HICON>(LoadImageW(
+        hInstance, MAKEINTRESOURCEW(IDI_APP_ICON), IMAGE_ICON,
+        GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON), 0));
     wc.lpszClassName = kWndClass;
 
     if (!RegisterClassExW(&wc)) {
